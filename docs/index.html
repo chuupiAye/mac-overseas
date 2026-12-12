@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mac外区伴侣（MacOverseas）· 大陆 Mac 解锁外区生态一站式指南</title>
+  <meta name="description" content="专为中国大陆 Mac 用户打造的外区生态解锁伴侣与交互式路线图：覆盖 Siri AI / Apple 智能、ChatGPT 扩展、Apple News、国际版苹果地图 3D、Spotlight、iCloud+ Private Relay、TV+/Books/Podcasts 与安全回退。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong>Mac外区伴侣</strong>
+        <span class="pill-ver">MacOverseas</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#matrix">8 大场景总览</a>
+        <a href="#wizard">定制解锁路线</a>
+        <a href="#rules">代理规则</a>
+        <a href="#pitfalls">避坑与回退</a>
+        <a href="https://github.com/chuupiAye/mac-overseas" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero glass-card">
+      <div class="hero-badges">
+        <span class="badge accent">macOS 13+ · Liquid Glass</span>
+        <span class="badge green">免关 SIP 场景一目了然</span>
+        <span class="badge subtle">配套 MacGPS · 彻底替代 wloc</span>
+      </div>
+      <h1>大陆 Mac 解锁外区生态，<br/>一份就够的实时体检与分步指南</h1>
+      <p class="hero-lead">
+        不再到处翻零散教程、不再为了开 Apple News 或国际版地图误关 SIP，也不再折腾容易破坏 Siri 的 <code>wloc</code> MITM 证书。
+        用下方交互式向导定制你的专属步骤，或下载原生 <strong>Mac外区伴侣 App</strong> 一键只读体检本机硬件区码、SIP、语言、<code>countryd</code> 与 6 路网络探针。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/chuupiAye/mac-overseas/releases/latest" target="_blank" rel="noopener">下载原生伴侣 App（Universal 2）</a>
+        <a class="btn secondary" href="https://github.com/chuupiAye/macgps/releases" target="_blank" rel="noopener">下载配套定位工具 MacGPS</a>
+        <a class="btn ghost" href="#wizard">立即定制专属路线 ↓</a>
+      </div>
+    </section>
+
+    <section id="matrix" class="section">
+      <div class="section-head">
+        <h2>8 大外区功能门槛总览（先看清哪项需要关 SIP）</h2>
+        <p>苹果对大陆 Mac 的限制分为 4 层：<strong>硬件销售区（CH/A）</strong>、<strong>物理定位与 countryd</strong>、<strong>系统地区/语言与 Apple ID</strong>、<strong>网络代理 TUN/中继</strong>。只有国行开 Apple 智能才涉及 SIP，其余 6 大场景全部无需关 SIP！</p>
+      </div>
+      <div class="glass-card table-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>外区功能 / 场景</th>
+              <th>核心卡点</th>
+              <th>需要 MacGPS？</th>
+              <th>需要关 SIP？</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="wizard" class="section">
+      <div class="section-head">
+        <h2>定制你的专属解锁路线图</h2>
+        <p>勾选你的机器类型、代理客户端和目标功能，下方自动过滤多余步骤并生成专属命令、代理规则与 AI 排障提示词。</p>
+      </div>
+
+      <div class="wizard-grid">
+        <div class="glass-card panel">
+          <h3>1. 你的 Mac 销售地区</h3>
+          <div class="option-group" id="region-options">
+            <button type="button" class="chip active" data-region="ch">国行 Mac（CH/A）</button>
+            <button type="button" class="chip" data-region="overseas">港版 / 美版 / 日版等外版</button>
+            <button type="button" class="chip" data-region="unknown">不确定怎么查？</button>
+          </div>
+          <div id="region-check-tip" class="inline-tip hidden">
+            <span>在 Mac「终端」运行下面这行（免密码）：</span>
+            <div class="cmd-inline">
+              <code>ioreg -ard1 -c IOPlatformExpertDevice | plutil -p - | grep region-info</code>
+              <button type="button" class="mini-copy" data-copy="ioreg -ard1 -c IOPlatformExpertDevice | plutil -p - | grep region-info">复制</button>
+            </div>
+            <small>十六进制 <code>43482f41</code> 即为国行 <code>CH/A</code>；其他（如 <code>4c4c2f41</code>=LL/A、<code>5a502f41</code>=ZP/A）均为外版，无需关 SIP。</small>
+          </div>
+
+          <h3 class="mt">2. 你使用的代理软件与策略组名</h3>
+          <div class="option-group" id="proxy-options">
+            <button type="button" class="chip active" data-proxy="clash">Clash Verge / Mihomo</button>
+            <button type="button" class="chip" data-proxy="surge">Surge for Mac</button>
+            <button type="button" class="chip" data-proxy="shadowrocket">Shadowrocket / Loon / Stash</button>
+            <button type="button" class="chip" data-proxy="router">软路由 / 旁路由</button>
+          </div>
+          <label class="group-input-row">
+            <span>策略组名称：</span>
+            <input id="proxy-group-input" type="text" value="PROXY" maxlength="32" placeholder="如 PROXY / US / 美国节点" />
+          </label>
+
+          <h3 class="mt">3. 选择你要解锁的场景（可多选）</h3>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-preset="news_maps">只要 News + 国际地图（免 SIP）</button>
+            <button type="button" class="preset-btn" data-preset="siri_ai">国行 Siri AI + ChatGPT 专项</button>
+            <button type="button" class="preset-btn" data-preset="all">全选全部场景</button>
+          </div>
+          <div class="scenario-grid" id="scenario-cards"></div>
+        </div>
+
+        <div class="glass-card panel roadmap-panel">
+          <div class="roadmap-head">
+            <div>
+              <h3>你的专属操作步骤</h3>
+              <p id="roadmap-summary" class="muted"></p>
+            </div>
+            <span id="roadmap-sip-badge" class="badge green">无需关闭 SIP</span>
+          </div>
+          <ol id="roadmap-steps" class="step-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" class="section">
+      <div class="two-col">
+        <div class="glass-card panel">
+          <div class="code-head">
+            <div>
+              <h3>为你生成的专属代理规则</h3>
+              <p class="muted" id="rules-subtitle"></p>
+            </div>
+            <button type="button" class="btn primary small" id="copy-rules-btn">一键复制规则</button>
+          </div>
+          <pre class="code-block"><code id="rules-output"></code></pre>
+        </div>
+
+        <div class="glass-card panel">
+          <div class="code-head">
+            <div>
+              <h3>一键发给电脑 AI Agent 自动排障</h3>
+              <p class="muted">适用于 Claude Code / Codex / Cursor / Antigravity / ChatGPT，自动核查代理配置并给出修复方案与脱敏反馈。</p>
+            </div>
+            <button type="button" class="btn primary small" id="copy-ai-prompt-btn">复制 AI 提示词</button>
+          </div>
+          <pre class="code-block"><code id="ai-prompt-output"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="pitfalls" class="section">
+      <div class="section-head">
+        <h2>高频避坑与安全回退手册</h2>
+      </div>
+      <div class="pitfall-grid">
+        <article class="glass-card pitfall-card">
+          <h4>1. 彻底关闭旧版 wloc 残留的 MITM 解密</h4>
+          <p>老教程用 <code>wloc</code> 需装 CA 证书并开启 HTTPS MITM 解密。换用 <strong>MacGPS</strong> 后务必关闭对 Apple 域名的 MITM，否则 Siri 和 PCC 私有云中继会因证书固定直接报错。</p>
+        </article>
+        <article class="glass-card pitfall-card">
+          <h4>2. Surge 用户勿同时开「增强模式 + 系统代理」</h4>
+          <p><code>enableMacosAI</code> 社区（#59）反复实测：Surge Mac 用户请只开<strong>增强模式（Enhanced Mode）</strong>，关闭「设为系统代理」，否则端侧 AI 可用但云端 Siri/PCC 常超时。</p>
+        </article>
+        <article class="glass-card pitfall-card">
+          <h4>3. Siri / PCC 报错千万别连点！</h4>
+          <p>频繁重试会触发 Apple 后端 <code>32001 (RATE_LIMITED)</code> 限流，触发后需停手等数小时。先核查 <code>nvram boot-args</code> 不含 <code>amfi_get_out_of_my_way=1</code>，并用只读体检或免 sudo 刷新 PCC 服务。</p>
+        </article>
+        <article class="glass-card pitfall-card">
+          <h4>4. 新 Siri 仅认英文，要中文用 perapp-zh</h4>
+          <p><code>eligibilityd</code> 读取全局 <code>AppleLanguages</code>，改全局中文会直接掉新 Siri。保持全局 English (US)，再用 <code>enableMacosAI</code> 里的 <code>perapp-zh</code> 逐 App 汉化即可两全其美。</p>
+        </article>
+        <article class="glass-card pitfall-card">
+          <h4>5. 副作用提前知晓（iOS App &amp; iPhone 镜像）</h4>
+          <p>国行开第三方 kext 后，本机无法打开 iPhone/iPad 版 App（如小火箭 iOS 版），且与国行 iPhone 配对「iPhone 镜像」可能受区码差异影响。仅用 News/国际地图则无需关 SIP，零副作用。</p>
+        </article>
+        <article class="glass-card pitfall-card">
+          <h4>6. macOS 大版本升级前先一键恢复</h4>
+          <p>严禁手动删 <code>/var/db/mac-location-preferences-probe/</code>。升级系统前先在 MacGPS 点一次「恢复定位」自动解锁 <code>countryd</code> 并还原原始备份，升级完成后按需重新应用。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      <strong>Mac外区伴侣（MacOverseas）</strong> · MIT 开源 · 搭配
+      <a href="https://github.com/chuupiAye/macgps" target="_blank" rel="noopener">MacGPS</a> 与
+      <a href="https://github.com/SkyBlue997/enableMacosAI" target="_blank" rel="noopener">enableMacosAI</a> 使用 · 仅作技术研究与跨地区开发测试参考
+    </p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
